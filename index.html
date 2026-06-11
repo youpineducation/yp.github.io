@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>SMK TAMAN U 大学城国中 x YP EDUCATION 优品教育 | 双人🚩大拔河</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #1d3e2a, #0a1f12);
+            font-family: 'Segoe UI', 'Poppins', 'Impact', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.08s;
+        }
+        body.stress-flash {
+            background: radial-gradient(circle at 20% 30%, #6a2a2a, #3a0f0a);
+        }
+        body.critical-flash {
+            animation: criticalBg 0.3s infinite alternate;
+        }
+        @keyframes criticalBg {
+            0% { background: radial-gradient(circle at 20% 30%, #8a2a2a, #4a1010); }
+            100% { background: radial-gradient(circle at 20% 30%, #c04040, #6a1515); }
+        }
+
+        .game-container {
+            max-width: 1500px;
+            width: 100%;
+            background: rgba(25, 20, 12, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 70px;
+            padding: 20px 20px 30px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.6), inset 0 1px 3px rgba(255,220,120,0.3);
+            border: 1px solid rgba(255,180,70,0.5);
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #e0a12e, #c5761e);
+            border-radius: 60px;
+            padding: 12px 20px;
+            box-shadow: 0 6px 0 #6b3c12;
+            border: 1px solid #ffd58c;
+        }
+        .brand-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #FFF5E6;
+            text-shadow: 2px 2px 0 #7a3e0a;
+            letter-spacing: 1px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            align-items: baseline;
+        }
+        .brand-main {
+            background: #2e2418;
+            padding: 4px 18px;
+            border-radius: 50px;
+            color: #FFEFC0;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 0 #1f1408;
+        }
+        .brand-sub {
+            font-size: 1rem;
+            background: #5e3a1c;
+            padding: 4px 14px;
+            border-radius: 50px;
+            color: #FFE8B6;
+        }
+        @media (max-width: 680px) {
+            .brand-title { font-size: 1rem; flex-direction: column; align-items: center; }
+            .brand-main { font-size: 1rem; }
+        }
+
+        .game-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: #2a221ae0;
+            border-radius: 60px;
+            padding: 10px 24px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(12px);
+            gap: 15px;
+        }
+
+        .timer-panel {
+            background: #0a0502cc;
+            padding: 8px 28px;
+            border-radius: 70px;
+            font-weight: bold;
+            font-size: 3rem;
+            font-family: monospace;
+            letter-spacing: 8px;
+            color: #FFE484;
+            text-shadow: 0 0 12px #ffaa33;
+            box-shadow: 0 0 12px #ffaa33;
+            transition: 0.1s;
+        }
+        .timer-panel.critical {
+            color: #FFB4B4;
+            text-shadow: 0 0 18px #ff4444, 0 0 30px #ff8800;
+            animation: timerPulse 0.3s infinite alternate;
+            font-size: 3.5rem;
+            letter-spacing: 12px;
+        }
+        @keyframes timerPulse {
+            0% { transform: scale(1); letter-spacing: 8px; }
+            100% { transform: scale(1.08); letter-spacing: 14px; text-shadow: 0 0 28px #ff6666; }
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .custom-time {
+            display: flex;
+            gap: 8px;
+            background: #3a2a1c;
+            padding: 5px 15px;
+            border-radius: 50px;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+        .time-selector {
+            background: #5a3f28;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            font-family: inherit;
+            color: #FFF5E0;
+            cursor: pointer;
+            text-align: center;
+        }
+        .time-label {
+            color: #FFE8B6;
+            font-weight: bold;
+            margin: 0 2px;
+        }
+        .btn {
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: inherit;
+            color: #FFF5E0;
+            background: #bd7a3a;
+            box-shadow: 0 4px 0 #6b3e15;
+            transform: translateY(-2px);
+        }
+        .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #6b3e15; }
+        .btn-primary { background: #e5922c; color: #FFF8EA; box-shadow: 0 4px 0 #9b5418; }
+        .btn-danger { background: #b55a28; color: #FFEEDD; box-shadow: 0 4px 0 #733e16; }
+
+        .three-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .team-card {
+            flex: 1;
+            min-width: 260px;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 56px;
+            padding: 20px 12px 28px;
+            text-align: center;
+            border-top: 8px solid;
+            box-shadow: 0 12px 25px black;
+            display: flex;
+            flex-direction: column;
+        }
+        .team-red { border-top-color: #ff7855; background: linear-gradient(135deg, rgba(200,60,30,0.35), rgba(0,0,0,0.75)); }
+        .team-blue { border-top-color: #5aa9e6; background: linear-gradient(135deg, rgba(40,100,210,0.35), rgba(0,0,0,0.75)); }
+        
+        .team-name {
+            font-size: 2rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 0 #1f1408;
+            cursor: pointer;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 50px;
+            background: rgba(30,20,10,0.6);
+            transition: 0.1s;
+            color: #FFEFCF;
+            margin-bottom: 20px;
+        }
+        .team-red .team-name { color: #FFC8A5; }
+        .team-blue .team-name { color: #BDE0FF; }
+        .team-name:hover {
+            background: rgba(255,200,100,0.4);
+            transform: scale(1.02);
+            color: #FFF5E0;
+        }
+        
+        .team-score {
+            font-size: 4rem;
+            font-weight: 800;
+            background: #000000aa;
+            display: inline-block;
+            padding: 0 28px;
+            border-radius: 70px;
+            margin: 20px 0 20px;
+            font-family: monospace;
+            backdrop-filter: blur(4px);
+            letter-spacing: 4px;
+            color: #FFF2C9;
+        }
+
+        .button-panel {
+            background: #1f1b14aa;
+            border-radius: 48px;
+            padding: 18px 12px;
+            margin: 16px 0 8px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .action-btn {
+            font-size: 2.3rem;
+            font-weight: bold;
+            border: none;
+            background: #e2a341;
+            padding: 10px 24px;
+            border-radius: 70px;
+            cursor: pointer;
+            font-family: monospace;
+            transition: 0.05s linear;
+            box-shadow: 0 6px 0 #7a481a;
+            width: 100px;
+            color: #FFF4DD;
+        }
+        .action-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #7a481a; }
+        .minus-btn { background: #bc7a3c; box-shadow: 0 6px 0 #6e4017; color: #FFF2DF; }
+        .action-btn:disabled { opacity: 0.55; transform: none; cursor: not-allowed; color: #ffe0b5; }
+
+        .feedback-mini {
+            font-size: 0.9rem;
+            min-height: 38px;
+            font-weight: bold;
+            color: #FFF0C0;
+            margin-top: 10px;
+            text-shadow: 1px 1px 0 #201608;
+        }
+
+        .middle-area {
+            flex: 1.4;
+            min-width: 360px;
+            background: rgba(0,0,0,0.55);
+            border-radius: 70px;
+            padding: 25px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            gap: 25px;
+            position: relative;
+            top: -15px;
+            margin-bottom: -15px;
+        }
+
+        .arena {
+            width: 100%;
+            background: #5e4024dd;
+            border-radius: 80px;
+            padding: 35px 25px 35px;
+            margin: 0;
+            box-shadow: inset 0 0 0 5px #dba551, 0 20px 30px black;
+        }
+        .rope-field {
+            position: relative;
+            background: #4f3219;
+            height: 120px;
+            border-radius: 150px;
+            margin: 15px 0;
+            overflow: visible;
+            box-shadow: inset 0 2px 20px #2f1d0b;
+        }
+        .rope-track {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(90deg, 
+                #daa455 0px, #daa455 24px,
+                #f9e0a0 24px, #f9e0a0 48px);
+            border-radius: 150px;
+            z-index: 1;
+        }
+        .rope-field::after {
+            content: "🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩";
+            position: absolute;
+            top: 30%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 2.8rem;
+            letter-spacing: 32px;
+            color: #ffeaac;
+            text-shadow: 0 0 4px #b44c0a;
+            pointer-events: none;
+            z-index: 2;
+            white-space: nowrap;
+            overflow-x: hidden;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+        @media (max-width: 1100px) {
+            .rope-field::after { font-size: 2rem; letter-spacing: 24px; padding: 0 15px; }
+        }
+        @media (max-width: 800px) {
+            .rope-field::after { font-size: 1.6rem; letter-spacing: 18px; padding: 0 10px; }
+        }
+        .center-marker {
+            position: absolute;
+            width: 120px;
+            height: 140px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 70"><polygon points="30,8 54,30 30,50 6,30" fill="%23ffcc44" stroke="%23aa6e1a" stroke-width="2.5"/><rect x="28" y="48" width="6" height="18" fill="%238b5a2b" /><circle cx="30" cy="28" r="9" fill="%23cc3333" stroke="%23ffdd88" stroke-width="2"/><path d="M30 15 L32 22 L28 22 Z" fill="%23ffaa33"/></svg>') no-repeat center;
+            background-size: contain;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: left 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            filter: drop-shadow(0 12px 12px black);
+            pointer-events: none;
+            z-index: 20;
+        }
+        
+        .scoreboard {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            background: #1b1610cc;
+            border-radius: 80px;
+            padding: 16px 40px;
+            font-weight: bold;
+            font-size: 2.8rem;
+            backdrop-filter: blur(8px);
+            margin-top: 10px;
+        }
+        .score-red { color: #FFC295; background: #2f1a0e; padding: 0 40px; border-radius: 60px; }
+        .score-blue { color: #A5DEFF; background: #0f2638; padding: 0 40px; border-radius: 60px; }
+
+        .shaker {
+            animation: shakeEffect 0.2s ease-in-out 0s 2;
+        }
+        @keyframes shakeEffect {
+            0% { transform: translateX(0px); }
+            25% { transform: translateX(12px); }
+            75% { transform: translateX(-12px); }
+            100% { transform: translateX(0); }
+        }
+
+        .victory-overlay {
+            background: linear-gradient(125deg, #e9a845, #cf7f2c);
+            color: #FFF9E8;
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 60px;
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            font-size: 2rem;
+            box-shadow: 0 0 30px #ffbc6e;
+            animation: bounceWin 0.5s;
+            text-shadow: 1px 1px 0 #86461a;
+        }
+        @keyframes bounceWin {
+            0% { transform: scale(0.9); opacity: 0; }
+            80% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 1100px) {
+            .team-score { font-size: 3rem; padding: 0 20px; }
+            .action-btn { width: 85px; font-size: 2rem; }
+            .center-marker { width: 90px; height: 105px; top: -18px; }
+            .rope-field { height: 100px; }
+            .scoreboard { font-size: 2rem; padding: 12px 25px; }
+            .timer-panel { font-size: 2.4rem; }
+            .middle-area { top: -10px; margin-bottom: -10px; }
+        }
+        @media (max-width: 800px) {
+            .center-marker { width: 70px; height: 85px; top: -12px; }
+            .rope-field { height: 80px; }
+            .scoreboard { font-size: 1.6rem; padding: 8px 15px; }
+            .team-name { font-size: 1.5rem; }
+            .arena { padding: 20px 15px; }
+            .middle-area { top: -5px; margin-bottom: -5px; }
+            .custom-time { padding: 2px 10px; }
+            .time-selector { font-size: 0.8rem; padding: 4px 6px; }
+        }
+        @media (max-width: 680px) {
+            .center-marker { width: 60px; height: 70px; }
+            .rope-field { height: 70px; }
+            .scoreboard { font-size: 1.3rem; }
+            .middle-area { top: 0px; margin-bottom: 0px; position: static; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="brand-header">
+        <div class="brand-title">
+            <span class="brand-main">🏫 SMK TAMAN U 大学城国中</span>
+            <span style="font-size:1.8rem; font-weight:bold; color:#FFF2CF;">✖️</span>
+            <span class="brand-main">🎓 YP EDUCATION 优品教育</span>
+            <span class="brand-sub">🚩 双人旗绳争霸 · 拉锯对决 🚩</span>
+        </div>
+    </div>
+    
+    <div class="game-header">
+        <div class="timer-panel" id="timerDisplay">00:00</div>
+        <div class="controls">
+            <div class="custom-time">
+                <select id="minutesSelect" class="time-selector"></select>
+                <span class="time-label">分钟</span>
+                <select id="secondsSelect" class="time-selector"></select>
+                <span class="time-label">秒</span>
+            </div>
+            <button id="startGameBtn" class="btn btn-primary">🎬 开始拔河 🎬</button>
+            <button id="replayBtn" class="btn btn-danger">🔄 一键重玩</button>
+        </div>
+    </div>
+
+    <div class="three-columns">
+        <div class="team-card team-red">
+            <div class="team-name" id="redTeamName" title="点击修改队名">🔥 红莲之力 🔥</div>
+            <div class="team-score" id="redScoreDisplay">0</div>
+            <div class="button-panel">
+                <button class="action-btn minus-btn" id="redMinusBtn">-1</button>
+                <button class="action-btn" id="redPlusBtn">+1</button>
+            </div>
+            <div class="feedback-mini" id="redFeedback">⚡ 点击 +/- 爆发力量 ⚡</div>
+        </div>
+
+        <div class="middle-area">
+            <div class="arena">
+                <div class="rope-field" id="ropeField">
+                    <div class="rope-track"></div>
+                    <div class="center-marker" id="ropeMarker"></div>
+                </div>
+            </div>
+            <div class="scoreboard">
+                <span class="score-red" id="midRedScore">0</span>
+                <span class="score-blue" id="midBlueScore">0</span>
+            </div>
+            <div id="victoryPanel"></div>
+        </div>
+
+        <div class="team-card team-blue">
+            <div class="team-name" id="blueTeamName" title="点击修改队名">💧 苍蓝战斧 💧</div>
+            <div class="team-score" id="blueScoreDisplay">0</div>
+            <div class="button-panel">
+                <button class="action-btn minus-btn" id="blueMinusBtn">-1</button>
+                <button class="action-btn" id="bluePlusBtn">+1</button>
+            </div>
+            <div class="feedback-mini" id="blueFeedback">⚡ 点击 +/- 释放力量 ⚡</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 生成分钟选择器 1~30
+    const minutesSelect = document.getElementById('minutesSelect');
+    for (let i = 1; i <= 30; i++) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = i + '分';
+        if (i === 1) option.selected = true;
+        minutesSelect.appendChild(option);
+    }
+    // 生成秒数选择器 1~60
+    const secondsSelect = document.getElementById('secondsSelect');
+    for (let i = 1; i <= 60; i++) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = i + '秒';
+        if (i === 0) option.selected = true; // 默认0秒，但我们希望默认1分钟0秒？改为默认0秒? 但用户要求秒数1-60，但可包含0秒？从需求看秒数1-60，但为符合常规也可保留0秒，但为了严格，只做1-60。默认选中0秒没有意义，改为默认1秒？ 
+        // 为了体验，默认设为0秒会让总时间=分钟数，但要求是1-60，但用户之前提到“秒数1-60”，我们不提供0秒，所以全部选项1-60，默认选中1秒。
+        if (i === 1) option.selected = true;
+        secondsSelect.appendChild(option);
+    }
+
+    let audioCtx = null;
+    function initAudio() {
+        if (audioCtx) return;
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    function playTugSound(team) {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sawtooth';
+        osc.frequency.value = team === 'red' ? 140 : 110;
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+        osc.start();
+        osc.stop(now + 0.35);
+        const noise = audioCtx.createOscillator();
+        const noiseGain = audioCtx.createGain();
+        noise.connect(noiseGain);
+        noiseGain.connect(audioCtx.destination);
+        noise.type = 'triangle';
+        noise.frequency.value = 70;
+        noiseGain.gain.setValueAtTime(0.2, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+        noise.start();
+        noise.stop(now + 0.2);
+    }
+
+    function playCriticalTick() {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'square';
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+        osc.start();
+        osc.stop(now + 0.12);
+        
+        const osc2 = audioCtx.createOscillator();
+        const gain2 = audioCtx.createGain();
+        osc2.connect(gain2);
+        gain2.connect(audioCtx.destination);
+        osc2.type = 'square';
+        osc2.frequency.value = 660;
+        gain2.gain.setValueAtTime(0.3, now + 0.12);
+        gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+        osc2.start(now + 0.12);
+        osc2.stop(now + 0.24);
+    }
+
+    function playWinSound(winner) {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+        const osc1 = audioCtx.createOscillator();
+        const gain1 = audioCtx.createGain();
+        osc1.connect(gain1);
+        gain1.connect(audioCtx.destination);
+        osc1.type = 'square';
+        osc1.frequency.value = winner === 'red' ? 523.25 : 493.88;
+        gain1.gain.setValueAtTime(0.35, now);
+        gain1.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+        osc1.start();
+        osc1.stop(now + 1);
+    }
+
+    let criticalInterval = null;
+    function startCriticalBeep() {
+        if (criticalInterval) clearInterval(criticalInterval);
+        criticalInterval = setInterval(() => {
+            if (gameActive && timeLeft <= 10 && timeLeft > 0 && audioCtx && audioCtx.state === 'running') {
+                playCriticalTick();
+            } else if (!gameActive || timeLeft <= 0) {
+                if (criticalInterval) clearInterval(criticalInterval);
+            }
+        }, 400);
+    }
+    function stopCriticalBeep() { if (criticalInterval) { clearInterval(criticalInterval); criticalInterval = null; } }
+
+    let heartbeatInterval = null;
+    function startHeartbeat() {
+        if (heartbeatInterval) clearInterval(heartbeatInterval);
+        heartbeatInterval = setInterval(() => {
+            if (!gameActive) return;
+            if (timeLeft <= 5 && gameActive && audioCtx && audioCtx.state === 'running') {
+                const now = audioCtx.currentTime;
+                const bass = audioCtx.createOscillator();
+                const gainB = audioCtx.createGain();
+                bass.connect(gainB);
+                gainB.connect(audioCtx.destination);
+                bass.type = 'sine';
+                bass.frequency.value = 55;
+                gainB.gain.setValueAtTime(0.3, now);
+                gainB.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+                bass.start();
+                bass.stop(now + 0.4);
+            }
+        }, 1500);
+    }
+    function stopHeartbeat() { if (heartbeatInterval) { clearInterval(heartbeatInterval); heartbeatInterval = null; } }
+
+    let redScore = 0, blueScore = 0;
+    let gameActive = false;
+    let timerInterval = null;
+    let timeLeft = 60;
+    let selectedSeconds = 60;
+
+    const redScoreSpan = document.getElementById('redScoreDisplay');
+    const blueScoreSpan = document.getElementById('blueScoreDisplay');
+    const midRedSpan = document.getElementById('midRedScore');
+    const midBlueSpan = document.getElementById('midBlueScore');
+    const ropeMarker = document.getElementById('ropeMarker');
+    const timerDisplayDiv = document.getElementById('timerDisplay');
+    const startBtn = document.getElementById('startGameBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const victoryPanel = document.getElementById('victoryPanel');
+    const redPlusBtn = document.getElementById('redPlusBtn');
+    const redMinusBtn = document.getElementById('redMinusBtn');
+    const bluePlusBtn = document.getElementById('bluePlusBtn');
+    const blueMinusBtn = document.getElementById('blueMinusBtn');
+    const redFeedbackSpan = document.getElementById('redFeedback');
+    const blueFeedbackSpan = document.getElementById('blueFeedback');
+    const ropeFieldDiv = document.getElementById('ropeField');
+    const redTeamNameSpan = document.getElementById('redTeamName');
+    const blueTeamNameSpan = document.getElementById('blueTeamName');
+
+    function getSelectedTotalSeconds() {
+        const mins = parseInt(minutesSelect.value, 10);
+        const secs = parseInt(secondsSelect.value, 10);
+        return mins * 60 + secs;
+    }
+
+    function updateRopePosition() {
+        const delta = redScore - blueScore;
+        let offset = delta * 1.9;
+        const maxOffset = 34;
+        let limited = Math.min(maxOffset, Math.max(-maxOffset, offset));
+        let centerPoint = 50 - limited;
+        centerPoint = Math.min(86, Math.max(14, centerPoint));
+        ropeMarker.style.left = centerPoint + '%';
+        ropeMarker.style.transform = 'translateX(-50%)';
+        if (Math.abs(delta) >= 3 && gameActive) {
+            ropeFieldDiv.classList.add('shaker');
+            setTimeout(() => ropeFieldDiv.classList.remove('shaker'), 200);
+        }
+    }
+
+    function updateUI() {
+        redScoreSpan.innerText = redScore;
+        blueScoreSpan.innerText = blueScore;
+        midRedSpan.innerText = redScore;
+        midBlueSpan.innerText = blueScore;
+        updateRopePosition();
+    }
+
+    function adjustScore(team, delta) {
+        if (!gameActive) {
+            let msg = "⏳ 比赛未开始！点击「开始拔河」";
+            if (team === 'red') redFeedbackSpan.innerText = msg;
+            else blueFeedbackSpan.innerText = msg;
+            setTimeout(() => {
+                if(team==='red' && redFeedbackSpan.innerText.includes("未开始")) redFeedbackSpan.innerText = "⚡ 点击 +/- 爆发力量 ⚡";
+                if(team==='blue' && blueFeedbackSpan.innerText.includes("未开始")) blueFeedbackSpan.innerText = "⚡ 点击 +/- 释放力量 ⚡";
+            }, 1000);
+            return;
+        }
+        if (team === 'red') {
+            let newVal = redScore + delta;
+            if (newVal < 0) { redFeedbackSpan.innerText = "🚫 士气不能低于0！"; setTimeout(() => redFeedbackSpan.innerText = "⚡ 点击 +/- 爆发力量 ⚡", 800); return; }
+            redScore = newVal;
+            redFeedbackSpan.innerText = delta === 1 ? "💥 +1 大旗猛拉！" : "😤 -1 稍作喘息";
+            playTugSound('red');
+        } else {
+            let newVal = blueScore + delta;
+            if (newVal < 0) { blueFeedbackSpan.innerText = "🚫 士气不能低于0！"; setTimeout(() => blueFeedbackSpan.innerText = "⚡ 点击 +/- 释放力量 ⚡", 800); return; }
+            blueScore = newVal;
+            blueFeedbackSpan.innerText = delta === 1 ? "💥 +1 大旗猛拉！" : "😤 -1 稍作喘息";
+            playTugSound('blue');
+        }
+        updateUI();
+        document.body.classList.add('stress-flash');
+        setTimeout(() => document.body.classList.remove('stress-flash'), 90);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeLeft / 60);
+        const secs = timeLeft % 60;
+        timerDisplayDiv.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        if (gameActive && timeLeft <= 10) {
+            timerDisplayDiv.classList.add('critical');
+            document.body.classList.add('critical-flash');
+        } else {
+            timerDisplayDiv.classList.remove('critical');
+            document.body.classList.remove('critical-flash');
+        }
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!gameActive) return;
+            if (timeLeft <= 1) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                gameActive = false;
+                setControlsState(false);
+                showVictory();
+                stopHeartbeat();
+                stopCriticalBeep();
+                document.body.classList.remove('critical-flash');
+                if (audioCtx && audioCtx.state === 'running') {
+                    if (redScore > blueScore) playWinSound('red');
+                    else if (blueScore > redScore) playWinSound('blue');
+                    else { playWinSound('red'); playWinSound('blue'); }
+                }
+                startBtn.disabled = false;
+                minutesSelect.disabled = false;
+                secondsSelect.disabled = false;
+                redFeedbackSpan.innerText = "🏁 比赛结束！重玩或开始新对决 🏁";
+                blueFeedbackSpan.innerText = "🏁 比赛结束！重玩或开始新对决 🏁";
+            } else {
+                timeLeft--;
+                updateTimerDisplay();
+            }
+        }, 1000);
+    }
+
+    function showVictory() {
+        let winnerMsg = "";
+        if (redScore > blueScore) winnerMsg = "🏆🚩 红队胜利！大旗飘扬 🚩🏆";
+        else if (blueScore > redScore) winnerMsg = "🏆🚩 蓝队胜利！巨旗压境 🚩🏆";
+        else winnerMsg = "🤝 旗鼓相当！平局收场，再战一回 🤝";
+        victoryPanel.innerHTML = `<div class="victory-overlay">🎉 ${winnerMsg} 🎉</div>`;
+    }
+
+    function setControlsState(isActive) {
+        const enable = isActive;
+        redPlusBtn.disabled = !enable;
+        redMinusBtn.disabled = !enable;
+        bluePlusBtn.disabled = !enable;
+        blueMinusBtn.disabled = !enable;
+    }
+
+    function startGame() {
+        if (gameActive) return;
+        if (timerInterval) clearInterval(timerInterval);
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        else if (!audioCtx) { initAudio(); audioCtx?.resume(); }
+        redScore = 0; blueScore = 0;
+        selectedSeconds = getSelectedTotalSeconds();
+        if (selectedSeconds === 0) {
+            redFeedbackSpan.innerText = "⚠️ 请选择大于0秒的时间！";
+            blueFeedbackSpan.innerText = "⚠️ 请选择大于0秒的时间！";
+            return;
+        }
+        timeLeft = selectedSeconds;
+        updateUI();
+        updateTimerDisplay();
+        victoryPanel.innerHTML = '';
+        gameActive = true;
+        setControlsState(true);
+        minutesSelect.disabled = true;
+        secondsSelect.disabled = true;
+        startBtn.disabled = true;
+        redFeedbackSpan.innerText = "🔥 比赛开始！疯狂点击 +/- 拉动大旗 🔥";
+        blueFeedbackSpan.innerText = "🔥 比赛开始！疯狂点击 +/- 拉动大旗 🔥";
+        startTimer();
+        stopHeartbeat();
+        stopCriticalBeep();
+        startHeartbeat();
+        startCriticalBeep();
+        playTugSound('red');
+    }
+
+    function resetAndReplay() {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        gameActive = false;
+        redScore = 0; blueScore = 0;
+        selectedSeconds = getSelectedTotalSeconds();
+        if (selectedSeconds === 0) selectedSeconds = 60;
+        timeLeft = selectedSeconds;
+        updateUI();
+        updateTimerDisplay();
+        victoryPanel.innerHTML = '';
+        setControlsState(false);
+        minutesSelect.disabled = false;
+        secondsSelect.disabled = false;
+        startBtn.disabled = false;
+        redFeedbackSpan.innerText = "⚡ 点击 +/- 爆发力量 ⚡";
+        blueFeedbackSpan.innerText = "⚡ 点击 +/- 释放力量 ⚡";
+        stopHeartbeat();
+        stopCriticalBeep();
+        document.body.classList.remove('critical-flash');
+        timerDisplayDiv.classList.remove('critical');
+        if (audioCtx && audioCtx.state === 'running') playCriticalTick();
+        ropeMarker.style.left = '50%';
+        ropeMarker.style.transform = 'translateX(-50%)';
+    }
+
+    function editTeamName(team) {
+        let currentName = team === 'red' ? redTeamNameSpan.innerText : blueTeamNameSpan.innerText;
+        let newName = prompt(`请输入${team === 'red' ? '红队' : '蓝队'}的新队名 (最多12字)`, currentName);
+        if (newName && newName.trim().length > 0) {
+            newName = newName.trim().slice(0, 16);
+            if (team === 'red') redTeamNameSpan.innerText = newName;
+            else blueTeamNameSpan.innerText = newName;
+        }
+    }
+    redTeamNameSpan.addEventListener('click', () => editTeamName('red'));
+    blueTeamNameSpan.addEventListener('click', () => editTeamName('blue'));
+
+    redPlusBtn.addEventListener('click', () => adjustScore('red', 1));
+    redMinusBtn.addEventListener('click', () => adjustScore('red', -1));
+    bluePlusBtn.addEventListener('click', () => adjustScore('blue', 1));
+    blueMinusBtn.addEventListener('click', () => adjustScore('blue', -1));
+    startBtn.addEventListener('click', () => { initAudio(); audioCtx?.resume(); startGame(); });
+    replayBtn.addEventListener('click', () => { initAudio(); audioCtx?.resume(); resetAndReplay(); });
+    document.body.addEventListener('click', function once() {
+        initAudio();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }, { once: true });
+
+    resetAndReplay();
+</script>
+</body>
+</html>
